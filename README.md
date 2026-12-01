@@ -1,9 +1,31 @@
 # awesome-zaps
 
-Ready-made Zaps you can install by pasting one line into your AI agent. Each one is plain, readable code that runs on Zapier, so the work keeps going after you close the tab.
+Paste one line into Claude Code, Cursor or Codex and your agent builds a Zap that keeps running after you close the chat. Each one is plain, readable code that runs on Zapier.
 
 [![License: MIT](https://img.shields.io/github/license/zapier/awesome-zaps)](LICENSE)
 [![Built on durable](https://img.shields.io/badge/built%20on-durable-ff4f00)](https://github.com/zapier/durable)
+
+## Start with one of these
+
+**[Daily email digest](zaps/post-a-daily-email-digest-to-slack-with-ai).** The emails that need you first, each with a reply you can copy, and the rest grouped.
+
+```
+Build me this Zap, read how here: https://github.com/zapier/awesome-zaps/tree/main/zaps/post-a-daily-email-digest-to-slack-with-ai
+```
+
+**[Weekly update](zaps/post-your-weekly-update-to-slack-with-ai).** Your Friday update written from your Slack, Gmail and Calendar, posted to your channel.
+
+```
+Build me this Zap, read how here: https://github.com/zapier/awesome-zaps/tree/main/zaps/post-your-weekly-update-to-slack-with-ai
+```
+
+**[Email reply drafts](zaps/create-automated-email-reply-drafts-in-gmail).** A draft reply in your tone for every new email, with meeting times from your calendar.
+
+```
+Build me this Zap, read how here: https://github.com/zapier/awesome-zaps/tree/main/zaps/create-automated-email-reply-drafts-in-gmail
+```
+
+The rest are in [`zaps/`](zaps) and at [zapier.sh](https://zapier.sh).
 
 > **For agents:** awesome-zaps is a library of Zap templates. A Zap runs on Zapier on a schedule (cron), a webhook, or an app event, with no server to host. Each template folder holds a `SKILL.md` with the build steps and a `workflow.ts` that is a `defineDurable` workflow. Zapier handles the login for each app it connects, so you never paste an API key for those apps. Install: add Zapier MCP at [mcp.zapier.com](https://mcp.zapier.com), or `npm install @zapier/zapier-sdk`.
 
