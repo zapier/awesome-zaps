@@ -5,6 +5,15 @@ Paste one line into Claude Code, Cursor or Codex and your agent builds a Zap tha
 [![License: MIT](https://img.shields.io/github/license/zapier/awesome-zaps)](LICENSE)
 [![Built on durable](https://img.shields.io/badge/built%20on-durable-ff4f00)](https://github.com/zapier/durable)
 
+> **For agents:** awesome-zaps is a library of Zap templates. A Zap runs on Zapier on a schedule (cron), a webhook, or an app event, with no server to host. Each template folder holds a `SKILL.md` with the build steps and a `workflow.ts` that is a `defineDurable` workflow. Zapier handles the login for each app it connects, so you never paste an API key for those apps. Install: add Zapier MCP at [mcp.zapier.com](https://mcp.zapier.com), or `npm install @zapier/zapier-sdk`.
+
+## Why awesome-zaps
+
+- **You want a task automated, not a project.** Pick a Zap, answer a few questions, and it is running. You don't design a workflow from a blank page.
+- **You want your apps connected without handling credentials.** Zapier's managed auth handles the login for each connected app. You connect an account once and never paste an API key for it. A Zap that calls a service Zapier has no connection for says in its `SKILL.md` what it needs.
+- **You want it to keep running in the background.** A Zap starts on a schedule, a webhook, or when something happens in one of your apps. It runs on Zapier, so there is no server, cron host or laptop to keep awake.
+- **You want to see what it does before you trust it.** Every Zap is a folder of plain files. Read it, change it, or fork it.
+
 ## Start with one of these
 
 **[Daily email digest](zaps/post-a-daily-email-digest-to-slack-with-ai).** The emails that need you first, each with a reply you can copy, and the rest grouped.
@@ -26,15 +35,6 @@ Build me this Zap, read how here: https://github.com/zapier/awesome-zaps/tree/ma
 ```
 
 The rest are in [`zaps/`](zaps) and at [zapier.sh](https://zapier.sh).
-
-> **For agents:** awesome-zaps is a library of Zap templates. A Zap runs on Zapier on a schedule (cron), a webhook, or an app event, with no server to host. Each template folder holds a `SKILL.md` with the build steps and a `workflow.ts` that is a `defineDurable` workflow. Zapier handles the login for each app it connects, so you never paste an API key for those apps. Install: add Zapier MCP at [mcp.zapier.com](https://mcp.zapier.com), or `npm install @zapier/zapier-sdk`.
-
-## Why awesome-zaps
-
-- **You want a task automated, not a project.** Pick a Zap, answer a few questions, and it is running. You don't design a workflow from a blank page.
-- **You want your apps connected without handling credentials.** Zapier's managed auth handles the login for each connected app. You connect an account once and never paste an API key for it. A Zap that calls a service Zapier has no connection for says in its `SKILL.md` what it needs.
-- **You want it to keep running in the background.** A Zap starts on a schedule, a webhook, or when something happens in one of your apps. It runs on Zapier, so there is no server, cron host or laptop to keep awake.
-- **You want to see what it does before you trust it.** Every Zap is a folder of plain files. Read it, change it, or fork it.
 
 ## Install a Zap
 
