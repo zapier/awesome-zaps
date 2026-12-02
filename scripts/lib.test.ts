@@ -83,7 +83,36 @@ describe("parseArgs", () => {
       zap: "my-zap",
       dryRun: true,
       yes: true,
+      set: {},
     });
+  });
+
+  it("reads one --set as a string and a repeated --set as a list", () => {
+    expect(
+      parseArgs([
+        "validate",
+        "my-zap",
+        "--set",
+        "CHANNEL=C123",
+        "--set",
+        "EMAIL=a@example.com",
+        "--set",
+        "EMAIL=b@example.com",
+      ]).set,
+    ).toEqual({
+      CHANNEL: "C123",
+      EMAIL: ["a@example.com", "b@example.com"],
+    });
+  });
+
+  it("keeps an equals sign inside a --set value", () => {
+    expect(
+      parseArgs(["validate", "my-zap", "--set", "QUERY=label=urgent"]).set,
+    ).toEqual({ QUERY: "label=urgent" });
+  });
+
+  it("takes no zap for list", () => {
+    expect(parseArgs(["list"])).toMatchObject({ command: "list", zap: "" });
   });
 
   it("defaults both flags to false", () => {
@@ -96,8 +125,18 @@ describe("parseArgs", () => {
   it("rejects an unknown command, a missing zap, and an unknown flag", () => {
     expect(() => parseArgs(["ship", "my-zap"])).toThrow("Usage");
     expect(() => parseArgs(["deploy"])).toThrow("Usage");
+    expect(() => parseArgs(["settings"])).toThrow("Usage");
     expect(() => parseArgs(["deploy", "my-zap", "--force"])).toThrow(
       "Unknown flag --force",
+    );
+  });
+
+  it("rejects a --set with no NAME=value after it", () => {
+    expect(() => parseArgs(["validate", "my-zap", "--set"])).toThrow(
+      "--set needs NAME=value",
+    );
+    expect(() => parseArgs(["validate", "my-zap", "--set", "CHANNEL"])).toThrow(
+      "--set needs NAME=value",
     );
   });
 });

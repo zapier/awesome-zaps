@@ -2,6 +2,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 
+import { createZapierSdk } from "@zapier/zapier-sdk/experimental";
+
 import {
   type Args,
   type DeployConfig,
@@ -20,6 +22,13 @@ import {
   unwrap,
   verifyPublished,
 } from "./lib.ts";
+import {
+  absolutePaths,
+  listZaps,
+  readZapFolder,
+  renderValues,
+  unsetSettings,
+} from "./zap-folder.ts";
 
 const ZAPS_DIR = new URL("../zaps/", import.meta.url).pathname;
 const REPO_DIR = new URL("..", import.meta.url).pathname;
@@ -55,6 +64,13 @@ const cli = (args: string[]): unknown =>
 const getWorkflow = (id: string): LiveWorkflow =>
   parseLiveWorkflow(cli(["get-workflow", id]));
 
+const readPins = () => {
+  const pkg: unknown = JSON.parse(
+    readFileSync(`${REPO_DIR}package.json`, "utf8"),
+  );
+  return pins(pkg);
+};
+
 const readZap = (zap: string) => {
   const dir = `${ZAPS_DIR}${zap}`;
   if (!existsSync(`${dir}/deploy.json`))
@@ -63,10 +79,7 @@ const readZap = (zap: string) => {
   const files = Object.fromEntries(
     config.files.map((name) => [name, readFileSync(`${dir}/${name}`, "utf8")]),
   );
-  const pkg: unknown = JSON.parse(
-    readFileSync(`${REPO_DIR}package.json`, "utf8"),
-  );
-  return { config, files, pin: pins(pkg) };
+  return { config, files, pin: readPins() };
 };
 
 const gitProblems = (): string[] => {
@@ -194,10 +207,57 @@ const status = (args: Args) => {
   }
 };
 
+const zapFolder = (zap: string) => readZapFolder(`${ZAPS_DIR}${zap}`);
+
+const list = () => {
+  for (const { name, apps } of listZaps(ZAPS_DIR))
+    console.log(`${name}  (${apps.join(", ")})`);
+};
+
+const reportStray = (stray: string[]) => {
+  if (stray.length === 0) return;
+  console.log(`Placeholders the scripts cannot fill:\n  ${stray.join("\n  ")}`);
+  process.exitCode = 1;
+};
+
+const showSettings = (args: Args) => {
+  const { settings, stray } = zapFolder(args.zap);
+  for (const { name, hint, files } of settings)
+    console.log(`${name}  (${files.join(", ")})\n  ${hint}\n`);
+  if (settings.length === 0) console.log(`${args.zap} has nothing to set`);
+  reportStray(stray);
+};
+
+const validate = async (args: Args) => {
+  const zap = zapFolder(args.zap);
+  const { dependencies, durable } = readPins();
+  const { data } = await createZapierSdk().validateWorkflow({
+    sourceFiles: absolutePaths(renderValues(zap.files, args.set)),
+    zapierDurableVersion: durable,
+    dependencies,
+  });
+  const unset = unsetSettings(zap.settings, args.set).map(({ name }) => name);
+  if (unset.length > 0)
+    console.log(`Not set, validated as written: ${unset.join(", ")}`);
+  for (const issue of data.issues)
+    console.log(`${issue.severity} ${issue.kind}: ${issue.message}`);
+  reportStray(zap.stray);
+  if (data.issues.length > 0) process.exitCode = 1;
+  else if (zap.stray.length === 0) console.log(`${zap.name}: no issues`);
+};
+
+const COMMANDS: Record<Args["command"], (args: Args) => void | Promise<void>> =
+  {
+    list,
+    settings: showSettings,
+    validate,
+    deploy,
+    status,
+  };
+
 const main = async () => {
   const args = parseArgs(process.argv.slice(2));
-  if (args.command === "deploy") await deploy(args);
-  else status(args);
+  await COMMANDS[args.command](args);
 };
 
 main().catch((error: unknown) => {

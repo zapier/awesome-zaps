@@ -21,16 +21,17 @@ This repo holds Zaps written as code. This file holds the rules for working here
 
 **Always run commands from the repo root.**
 
-| Task                                            | Command                                                                                                      |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Everything below, in CI's order (the done gate) | `pnpm check`                                                                                                 |
-| Type-check                                      | `pnpm types`                                                                                                 |
-| Lint, failing on any warning                    | `pnpm lint`                                                                                                  |
-| Format, or check formatting                     | `pnpm fmt`, `pnpm fmt:check`                                                                                 |
-| Tests                                           | `pnpm test`                                                                                                  |
-| Dead code, duplication, health score of 100     | `pnpm fallow`                                                                                                |
-| Preview a deploy, deploy, check status          | `pnpm zap:deploy <zap> --dry-run`, `pnpm zap:deploy <zap>`, `pnpm zap:status <zap>`                          |
-| Test a zap in your own account                  | `npx zap-pack deploy <zap>`, `npx zap-pack run <zap>`, `npx zap-pack remove <zap> --force` (docs/TESTING.md) |
+| Task                                                  | Command                                                                                                      |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Everything below, in CI's order (the done gate)       | `pnpm check`                                                                                                 |
+| Type-check                                            | `pnpm types`                                                                                                 |
+| Lint, failing on any warning                          | `pnpm lint`                                                                                                  |
+| Format, or check formatting                           | `pnpm fmt`, `pnpm fmt:check`                                                                                 |
+| Tests                                                 | `pnpm test`                                                                                                  |
+| Dead code, duplication, health score of 100           | `pnpm fallow`                                                                                                |
+| List zaps, show a zap's settings, validate its source | `pnpm zap list`, `pnpm zap settings <zap>`, `pnpm zap validate <zap> --set NAME=value`                       |
+| Preview a deploy, deploy, check status                | `pnpm zap:deploy <zap> --dry-run`, `pnpm zap:deploy <zap>`, `pnpm zap:status <zap>`                          |
+| Test a zap in your own account                        | `npx zap-pack deploy <zap>`, `npx zap-pack run <zap>`, `npx zap-pack remove <zap> --force` (docs/TESTING.md) |
 
 Everything else is in the root `package.json`. The repo root is a zap-pack project, so the zap-pack CLI works here as it does in any project `npx zap-pack init` makes.
 

@@ -168,10 +168,10 @@ importers:
     dependencies:
       '@zapier/zapier-durable':
         specifier: 0.16.0
-        version: 0.16.0(@zapier/zapier-sdk@0.120.0)
+        version: 0.16.0(@zapier/zapier-sdk@0.130.1)
       '@zapier/zapier-sdk':
-        specifier: 0.120.0
-        version: 0.120.0
+        specifier: 0.130.1
+        version: 0.130.1
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -1071,13 +1071,13 @@ packages:
   '@vitest/utils@4.1.11':
     resolution: {integrity: sha512-zTCVGpyFsGWBhllOyKlTw/vnr6D9qxsfSDyfbyZmTyjHw5N/VuvzHpHoQjm2ZJzn4RJgx5w4r7V0er69CmLgPQ==}
 
-  '@zapier/kitcore@0.22.0':
-    resolution: {integrity: sha512-kETyx4lBF8quA1ngFW3uoYMD5taBif/LKUtbbsTuFgBK6wSIY0UCFHVO/uLKNCiCs2VoU10I7pFXVKaaI/xwfQ==}
+  '@zapier/kitcore@0.22.1':
+    resolution: {integrity: sha512-f/A/vStsHQbIIM04B2F84dcItgrW+ESDTLys+Jsm0K7vxZFdQFX+5gH/ubMVFaFh0ud6XHvwXuqdIeQ2cBcWBQ==}
     peerDependencies:
       zod: ^4.0.0
 
-  '@zapier/kitcore@0.22.1':
-    resolution: {integrity: sha512-f/A/vStsHQbIIM04B2F84dcItgrW+ESDTLys+Jsm0K7vxZFdQFX+5gH/ubMVFaFh0ud6XHvwXuqdIeQ2cBcWBQ==}
+  '@zapier/kitcore@0.27.0':
+    resolution: {integrity: sha512-luoLNYVfExHBrun7BBVz+E/md9tGW9htojE9pGiRHNYHx6ii3iiJ9NMvs+nBvLZm0DP8tB8DO5bu4MBME1j7YQ==}
     peerDependencies:
       zod: ^4.0.0
 
@@ -1111,11 +1111,11 @@ packages:
   '@zapier/zapier-sdk-mcp@0.28.9':
     resolution: {integrity: sha512-+GjefQ3cS5yZGwEP1Vu6Z3KuoL8pBjGHZbAKzjEk6gDri2qUjV0JGOJiDJ29oHaBuLtPiAn1KFTTv5KUCOP5rg==}
 
-  '@zapier/zapier-sdk@0.120.0':
-    resolution: {integrity: sha512-3I9BijwjIkJNBAzxKGUwaBzqX5TKUlLrrUkxDPJHMvqGB5Z1+XNYV5kPe5wkcH5tjAfWByQ2AkSqOwkl8jXtAA==}
-
   '@zapier/zapier-sdk@0.122.0':
     resolution: {integrity: sha512-TPXBVPsEi6AwnKkzCg0vnMq7BoxfW6aMoI0LYEUZ/GXZa1iWHAQvs28W0g/JaJpcZJuFZh8qNVgteBEFbXFBaA==}
+
+  '@zapier/zapier-sdk@0.130.1':
+    resolution: {integrity: sha512-UGN7Qcfkjn3+G1db8rxVvuJTC7cASCdmJtHb/iFXGACU1uUz3TcNW2RbPLgaPxWnzEklvVWW0sUjYck+fajJEw==}
 
   accepts@2.0.0:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
@@ -2405,9 +2405,6 @@ packages:
     peerDependencies:
       zod: ^3.25.28 || ^4
 
-  zod@4.3.6:
-    resolution: {integrity: sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==}
-
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
@@ -3077,40 +3074,31 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
 
-  '@zapier/kitcore@0.22.0(zod@4.3.6)':
-    dependencies:
-      zod: 4.3.6
-
   '@zapier/kitcore@0.22.1(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
 
-  '@zapier/policy-context@1.2.2(zod@4.3.6)':
+  '@zapier/kitcore@0.27.0(zod@4.6.7)':
     dependencies:
-      '@zapier/policy-schema': 0.15.0(zod@4.3.6)
-      zod: 4.3.6
+      zod: 4.6.7
 
   '@zapier/policy-context@1.2.2(zod@4.6.7)':
     dependencies:
       '@zapier/policy-schema': 0.15.0(zod@4.6.7)
       zod: 4.6.7
 
-  '@zapier/policy-schema@0.15.0(zod@4.3.6)':
-    dependencies:
-      zod: 4.3.6
-
   '@zapier/policy-schema@0.15.0(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
 
-  '@zapier/zapier-durable@0.16.0(@zapier/zapier-sdk@0.120.0)':
+  '@zapier/zapier-durable@0.16.0(@zapier/zapier-sdk@0.130.1)':
     dependencies:
       ajv: 8.20.0
       fzstd: 0.1.1
       openapi-fetch: 0.15.2
       uuid: 11.1.1
     optionalDependencies:
-      '@zapier/zapier-sdk': 0.120.0
+      '@zapier/zapier-sdk': 0.130.1
 
   '@zapier/zapier-sdk-cli@0.90.1(@types/node@25.6.0)':
     dependencies:
@@ -3146,10 +3134,6 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@zapier/zapier-sdk-core@0.21.0(zod@4.3.6)':
-    dependencies:
-      zod: 4.3.6
-
   '@zapier/zapier-sdk-core@0.21.0(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
@@ -3163,17 +3147,17 @@ snapshots:
       - '@cfworker/json-schema'
       - supports-color
 
-  '@zapier/zapier-sdk@0.120.0':
-    dependencies:
-      '@zapier/kitcore': 0.22.0(zod@4.3.6)
-      '@zapier/policy-context': 1.2.2(zod@4.3.6)
-      '@zapier/policy-schema': 0.15.0(zod@4.3.6)
-      '@zapier/zapier-sdk-core': 0.21.0(zod@4.3.6)
-      zod: 4.3.6
-
   '@zapier/zapier-sdk@0.122.0':
     dependencies:
       '@zapier/kitcore': 0.22.1(zod@4.6.7)
+      '@zapier/policy-context': 1.2.2(zod@4.6.7)
+      '@zapier/policy-schema': 0.15.0(zod@4.6.7)
+      '@zapier/zapier-sdk-core': 0.21.0(zod@4.6.7)
+      zod: 4.6.7
+
+  '@zapier/zapier-sdk@0.130.1':
+    dependencies:
+      '@zapier/kitcore': 0.27.0(zod@4.6.7)
       '@zapier/policy-context': 1.2.2(zod@4.6.7)
       '@zapier/policy-schema': 0.15.0(zod@4.6.7)
       '@zapier/zapier-sdk-core': 0.21.0(zod@4.6.7)
@@ -4430,7 +4414,5 @@ snapshots:
   zod-to-json-schema@3.25.2(zod@4.6.7):
     dependencies:
       zod: 4.6.7
-
-  zod@4.3.6: {}
 
   zod@4.6.7: {}

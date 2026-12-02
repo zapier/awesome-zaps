@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { SettingValues } from "./zap-folder.ts";
+
 const paramsSchema = z.record(z.string(), z.unknown());
 
 const triggerSchema = z.object({
@@ -65,11 +67,14 @@ const packageSchema = z.object({
   dependencies: z.record(z.string(), z.string()),
 });
 
+const COMMANDS = ["list", "settings", "validate", "deploy", "status"] as const;
+
 export type Args = {
-  command: "deploy" | "status";
+  command: (typeof COMMANDS)[number];
   zap: string;
   dryRun: boolean;
   yes: boolean;
+  set: SettingValues;
 };
 
 export type SourceDiff = {
@@ -78,17 +83,52 @@ export type SourceDiff = {
   removed: string[];
 };
 
-const USAGE = "Usage: zap <deploy|status> <zap-folder> [--dry-run] [--yes]";
+const USAGE =
+  "Usage: zap <list|settings|validate|deploy|status> [zap-folder] [--set NAME=value] [--dry-run] [--yes]";
 
 const FLAGS = ["--dry-run", "--yes"];
 
 const isCommand = (value: string | undefined): value is Args["command"] =>
-  value === "deploy" || value === "status";
+  COMMANDS.some((command) => command === value);
+
+const addSetting = (set: SettingValues, assignment = ""): void => {
+  const at = assignment.indexOf("=");
+  if (at < 1) throw new Error(`--set needs NAME=value. ${USAGE}`);
+  const name = assignment.slice(0, at);
+  const value = assignment.slice(at + 1);
+  const known = set[name];
+  set[name] = known === undefined ? value : [known, value].flat();
+};
+
+const unknownFlags = (flags: string[]): string[] =>
+  flags.filter(
+    (flag, i) =>
+      !FLAGS.includes(flag) && flag !== "--set" && flags[i - 1] !== "--set",
+  );
+
+const parseSettings = (flags: string[]): SettingValues => {
+  const set: SettingValues = {};
+  flags.forEach((flag, i) => {
+    if (flag === "--set") addSetting(set, flags[i + 1]);
+  });
+  return set;
+};
+
+const takeZap = (
+  command: Args["command"],
+  rest: string[],
+): [string, string[]] => {
+  if (command === "list") return ["", rest];
+  const [zap, ...flags] = rest;
+  if (!zap) throw new Error(USAGE);
+  return [zap, flags];
+};
 
 export const parseArgs = (argv: string[]): Args => {
-  const [command, zap, ...flags] = argv;
-  if (!isCommand(command) || !zap) throw new Error(USAGE);
-  const unknown = flags.filter((flag) => !FLAGS.includes(flag));
+  const [command, ...rest] = argv;
+  if (!isCommand(command)) throw new Error(USAGE);
+  const [zap, flags] = takeZap(command, rest);
+  const unknown = unknownFlags(flags);
   if (unknown.length > 0)
     throw new Error(`Unknown flag ${unknown.join(", ")}. ${USAGE}`);
   return {
@@ -96,6 +136,7 @@ export const parseArgs = (argv: string[]): Args => {
     zap,
     dryRun: flags.includes("--dry-run"),
     yes: flags.includes("--yes"),
+    set: parseSettings(flags),
   };
 };
 
