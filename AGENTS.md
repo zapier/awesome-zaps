@@ -98,7 +98,8 @@ There are no baselines and no suppression files, so nothing is grandfathered in.
 
 - **Every zap folder gets a `SKILL.md` and a `README.md`** next to `workflow.ts`. The zaps in `zaps/` are examples; look at a few before writing one.
   - `SKILL.md` is what an agent follows to build the zap, and must work when installed on its own (skills.sh installs it without the rest of the folder). It links to the zap's folder on GitHub, then has: What it does, Ask the user (a table of every `REPLACE_` value and where it lives), Build it (with Zapier MCP), Test it (with a sample input) and Notes.
-  - `README.md` is for people browsing GitHub: what the zap does in one line, its apps, an Install section with the one-line prompt for an agent, then each file and what it holds.
+  - `README.md` is for people browsing GitHub: what the zap does in one line, its apps, an optional demo GIF, an Install section with the one-line prompt for an agent, then each file and what it holds.
+  - **Never commit a demo GIF or video.** Host it in a secret gist and link it as [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-demo) describes.
 - **One document owns a topic.** Before adding a file, find the one that already covers it and extend it. A second document on the same subject is a second thing to maintain, and the pair will drift.
 - **Never restate another document.** Link to it. If you find yourself summarizing a file "for convenience," delete the summary and link instead.
 - **Never copy a command into prose.** `pnpm` commands live in `package.json`, and a copy will drift. The exceptions are the [Commands](#commands) table above and the commands in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), which owns that topic.
