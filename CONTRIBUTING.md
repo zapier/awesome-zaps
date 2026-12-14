@@ -28,3 +28,15 @@ A zap is a self-contained folder of plain files that an agent builds with Zapier
 4. Name apps by slug (`google-sheets`, `slack`), never by implementation key, and name every connection alias in `SKILL.md`.
 5. Run `pnpm check`. `scripts/catalog.test.ts` checks the zap folder.
 6. If the zap has side effects, test it with the steps in [docs/WALKTHROUGH.md](./docs/WALKTHROUGH.md), against a test target and never production data.
+
+## Adding a demo
+
+A zap's README can show a short demo GIF. Keep it out of git: every clone downloads every file ever committed, so a GIF stays in the repo's size even after it's deleted.
+
+1. Record it with sample data only, such as a made-up workspace, people and messages. The demo is public, so it gets the same review as the rest of the change.
+2. Host it in a secret gist. The gist web page won't take binary files, so create the gist with a one-line text file, clone it, add the GIF, then commit and push.
+3. Copy the GIF's raw URL with the gist's commit hash in it: `https://gist.githubusercontent.com/<user>/<gist-id>/raw/<commit>/<zap>.gif`. The hash pins the file, so a later push to the gist can't change what the README shows.
+4. Add it to the zap's `README.md` on its own line after **Apps:**, with alt text that says what the demo shows.
+5. Open the README on GitHub and check that the GIF plays.
+
+A secret gist is unlisted, not private: anyone with the link can open it.
